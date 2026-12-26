@@ -7,6 +7,7 @@ body{margin:0;background:var(--bg);color:var(--ink);font-family:'Bricolage Grote
 .sidebar{background:var(--sheet);border-right:1px solid var(--rule);padding:1.5rem .75rem;display:flex;flex-direction:column}
 .sidebar nav{display:grid;gap:.35rem}
 .sidebar-credit{margin-top:auto;color:var(--mute);font-size:.75rem;line-height:1.4;padding:.75rem}
+.sidebar-credit-link{color:inherit}
 .sidebar-link{display:block;padding:.65rem .75rem;border-radius:.25rem;color:var(--mute);text-decoration:none}
 .sidebar-link:hover,.sidebar-link:focus-visible,.sidebar-link.active{background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgb(20 38 74 / .45)}
