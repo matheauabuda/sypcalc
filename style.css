@@ -1,0 +1,42 @@
+:root{color-scheme:light;--bg:#eef3f8;--sheet:#fff;--ink:#14264a;--mute:#52627f;--rule:#c5d4e8;--mark:#b4233c;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f1729;--sheet:#17223a;--ink:#e6edfa;--mute:#9dadca;--rule:#31446a;--mark:#ff8595}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f1729;--sheet:#17223a;--ink:#e6edfa;--mute:#9dadca;--rule:#31446a;--mark:#ff8595}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',system-ui,sans-serif}
+.app{min-height:100vh;display:grid;grid-template-columns:14rem minmax(0,1fr)}
+.sidebar{background:var(--sheet);border-right:1px solid var(--rule);padding:1.5rem .75rem;display:flex;flex-direction:column}
+.sidebar nav{display:grid;gap:.35rem}
+.sidebar-credit{margin-top:auto;color:var(--mute);font-size:.75rem;line-height:1.4;padding:.75rem}
+.sidebar-link{display:block;padding:.65rem .75rem;border-radius:.25rem;color:var(--mute);text-decoration:none}
+.sidebar-link:hover,.sidebar-link:focus-visible,.sidebar-link.active{background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(20 38 74 / .45)}
+.transmute-dialog{width:min(28rem,calc(100% - 2rem));border:1px solid var(--rule);border-radius:.5rem;background:var(--sheet);color:var(--ink);padding:0;box-shadow:0 1rem 3rem rgb(20 38 74 / .25)}
+.dialog-header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rule);padding:.75rem 1rem}
+.dialog-header h2{font-size:1.25rem;margin:0}
+#close-transmute{border:1px solid var(--mark);border-radius:.25rem;color:var(--mark);width:2.25rem;height:2.25rem;padding:0;line-height:1}
+.dialog-content{display:grid;gap:.5rem;padding:1rem}
+.dialog-content label{color:var(--mute);font-size:.85rem}
+.dialog-content input{width:100%;border:1px solid var(--rule);border-radius:.25rem;background:var(--sheet);color:var(--ink);padding:.65rem}
+.dialog-content input::-webkit-inner-spin-button,.dialog-content input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.dialog-content input[type="number"]{-moz-appearance:textfield}
+.dialog-content input:focus-visible{border-color:var(--mark);outline:2px solid rgb(180 35 60 / .25);outline-offset:1px}
+.final-grade{display:flex;justify-content:space-between;align-items:center;margin-top:.5rem;border-top:1px solid var(--rule);padding-top:.75rem;color:var(--mute)}
+.final-grade output{color:var(--mark);font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums}
+main{width:min(42rem,100%);margin:0 auto;padding:1.5rem 1rem}
+h1{font-size:1.6rem;margin:0}
+@media(max-width:42rem){.app{grid-template-columns:1fr}.sidebar{border-right:0;border-bottom:1px solid var(--rule);padding:.75rem}.sidebar nav{display:flex}.sidebar-link{flex:1;text-align:center}}
+p{color:var(--mute);margin:.3rem 0 1.2rem}
+.sheet{background:var(--sheet);border:1px solid var(--rule);padding:.5rem .75rem}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 4rem 7.5rem;gap:.5rem;align-items:center;border-bottom:1px solid var(--rule);padding:.25rem 0}
+.head{color:var(--mute);font-size:.85rem}
+input{width:100%;min-width:0;font:inherit;font-size:1rem;color:var(--ink);background:none;border:0;padding:.5rem .25rem}
+select{width:100%;min-width:0;font:inherit;font-size:1rem;color:var(--ink);background:var(--sheet);border:1px solid var(--rule);border-radius:.25rem;padding:.5rem .25rem}
+input[readonly]{color:var(--mute);cursor:not-allowed}
+button{font:inherit;cursor:pointer;background:none;border:0;color:var(--mute);padding:.5rem}
+input:focus-visible,button:focus-visible{outline:2px solid var(--mark)}
+.actions{display:flex;justify-content:flex-end;align-items:center;margin-top:.4rem}
+#clear{border:1px solid var(--mark);border-radius:.25rem;color:var(--mark);padding:.5rem .75rem}
+#delete-data{color:var(--mark);border:1px solid var(--mark);border-radius:.25rem;min-width:2.25rem;height:2.25rem;padding:0;display:grid;place-items:center;line-height:1}
+#add{color:var(--ink);font-weight:700}
+.result{display:flex;justify-content:space-between;align-items:end;margin-top:1.25rem;border-bottom:4px double var(--mark)}
+output{font-size:4rem;font-weight:700;color:var(--mark);line-height:1.1;font-variant-numeric:tabular-nums}
