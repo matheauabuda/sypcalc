@@ -53,14 +53,6 @@ document.getElementById('clear').onclick=e=>{
   if(!armed){b.textContent='Tap again to clear';armed=setTimeout(()=>{armed=0;b.textContent='Clear all grades'},3000);return}
   clearTimeout(armed);armed=0;b.textContent='Clear all grades';start(SUBJECTS.map(()=>'' ));
 };
-let deleteArmed;
-document.getElementById('delete-data').onclick=e=>{
-  const b=e.target;
-  if(!deleteArmed){b.setAttribute('aria-label','Tap again to delete saved data');b.title='Tap again to delete';deleteArmed=setTimeout(()=>{deleteArmed=0;b.setAttribute('aria-label','Delete saved data');b.title='Delete saved data'},3000);return}
-  clearTimeout(deleteArmed);deleteArmed=0;b.setAttribute('aria-label','Delete saved data');b.title='Delete saved data';
-  try{localStorage.removeItem(KEY)}catch(e){}
-  start([]);
-};
 const transmuteDialog=document.getElementById('transmute-dialog');
 document.getElementById('transmute-link').onclick=e=>{
   e.preventDefault();
