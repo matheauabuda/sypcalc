@@ -1,4 +1,5 @@
 const KEY='gwa-rows';
+const THEME_KEY='gwa-theme';
 const rows=document.getElementById('rows');
 const SUBJECTS=[
   {s:'Research',u:'2'},
@@ -10,6 +11,21 @@ const SUBJECTS=[
   {s:'Social Science',u:'1'}
 ];
 const GRADES=['1.00','1.25','1.50','1.75','2.00','2.25','2.75','3.00','4.00','5.00'];
+
+const darkMode=document.getElementById('dark-mode');
+let savedTheme;
+try{savedTheme=localStorage.getItem(THEME_KEY)}catch(e){console.error('Unable to read the saved theme preference.',e)}
+if(savedTheme==='dark'||savedTheme==='light'){
+  document.documentElement.dataset.theme=savedTheme;
+  darkMode.checked=savedTheme==='dark';
+}else{
+  darkMode.checked=window.matchMedia('(prefers-color-scheme: dark)').matches;
+}
+darkMode.onchange=()=>{
+  const theme=darkMode.checked?'dark':'light';
+  document.documentElement.dataset.theme=theme;
+  try{localStorage.setItem(THEME_KEY,theme)}catch(e){console.error('Unable to save the theme preference.',e)}
+};
 
 function addRow(subject,grade=''){
   const r=document.createElement('div');
