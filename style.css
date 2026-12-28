@@ -19,7 +19,7 @@ dialog::backdrop{background:rgb(20 38 74 / .45)}
 .dialog-content label{color:var(--mute);font-size:.85rem}
 .dialog-content input{width:100%;border:1px solid var(--rule);border-radius:.25rem;background:var(--sheet);color:var(--ink);padding:.65rem}
 .dialog-content input::-webkit-inner-spin-button,.dialog-content input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.dialog-content input[type="number"]{-moz-appearance:textfield}
+.dialog-content input[type="number"]{appearance:textfield}
 .dialog-content input:focus-visible{border-color:var(--mark);outline:2px solid rgb(180 35 60 / .25);outline-offset:1px}
 .final-grade{display:flex;justify-content:space-between;align-items:center;margin-top:.5rem;border-top:1px solid var(--rule);padding-top:.75rem;color:var(--mute)}
 .final-grade output{color:var(--mark);font-size:2rem;font-weight:700;font-variant-numeric:tabular-nums}
@@ -39,5 +39,15 @@ input:focus-visible,button:focus-visible{outline:2px solid var(--mark)}
 #clear{border:1px solid var(--mark);border-radius:.25rem;color:var(--mark);padding:.5rem .75rem}
 #delete-data{color:var(--mark);border:1px solid var(--mark);border-radius:.25rem;min-width:2.25rem;height:2.25rem;padding:0;display:grid;place-items:center;line-height:1}
 #add{color:var(--ink);font-weight:700}
+.main-header{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-bottom:1rem}
+.main-header h1{margin:0}
+.settings{position:relative;flex:none}
+.settings summary{list-style:none;display:grid;place-items:center;width:2.5rem;height:2.5rem;border:1px solid var(--rule);border-radius:.35rem;color:var(--mute);cursor:pointer}
+.settings summary::-webkit-details-marker{display:none}
+.settings summary:hover,.settings summary:focus-visible{color:var(--ink);background:var(--sheet)}
+.settings summary:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
+.settings summary svg{width:1.25rem;height:1.25rem;fill:currentColor}
+.settings-option{position:absolute;z-index:1;right:0;top:calc(100% + .4rem);display:flex;align-items:center;gap:.6rem;min-width:9rem;padding:.7rem .8rem;border:1px solid var(--rule);border-radius:.35rem;background:var(--sheet);color:var(--ink);box-shadow:0 .4rem 1rem rgb(20 38 74 / .12);white-space:nowrap;cursor:pointer}
+.settings-option input{width:auto;margin:0;accent-color:var(--mark)}
 .result{display:flex;justify-content:space-between;align-items:end;margin-top:1.25rem;border-bottom:4px double var(--mark)}
 output{font-size:4rem;font-weight:700;color:var(--mark);line-height:1.1;font-variant-numeric:tabular-nums}
